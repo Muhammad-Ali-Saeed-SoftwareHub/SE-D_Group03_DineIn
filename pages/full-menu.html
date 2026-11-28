@@ -1,54 +1,68 @@
+<!-- Name: Muhammad Danyal Khan -->
+<!-- Roll no: 26I-3166 -->
+<!-- Section: SE-D -->
+<!-- Full Menu Page -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DineIn – Full Menu</title>
-  <link rel="stylesheet" href="../css/style_i263166.css" />
+  <link rel="stylesheet" href="../css/style_i263166.css">
 </head>
 <body>
   <header>
-    <h1>DineIn</h1>
-    <nav>
+    <a href="../index.html"><h1>DineIn</h1></a>
+    <nav aria-label="Main navigation">
       <a href="../index.html">Home</a>
-      <a href="full-menu.html">Full Menu</a>
+      <a href="full-menu.html" aria-current="page">Full Menu</a>
       <a href="dish-details.html">Dish Details</a>
+      <a href="deals.html">Deals</a>
+      <a href="build-platter.html">Build Platter</a>
+      <a href="cart.html">Cart</a>
+      <a href="checkout.html">Checkout</a>
+      <a href="order-tracking.html">Track Order</a>
+      <a href="reservations.html">Reservations</a>
+      <a href="catering.html">Catering</a>
+      <a href="branches.html">Branches</a>
+      <a href="gift-vouchers.html">Gift Vouchers</a>
     </nav>
   </header>
 
   <main>
-    <section class="filter-bar">
-      <input type="text" id="search-input" placeholder="Search dishes..." />
-      <button class="filter-btn active" data-category="all">All</button>
-      <button class="filter-btn" data-category="Starters">Starters</button>
-      <button class="filter-btn" data-category="Mains">Mains</button>
-      <button class="filter-btn" data-category="Desserts">Desserts</button>
+    <section class="filter-bar" aria-label="Menu search and filters">
+      <input type="text" id="search-input" placeholder="Search dishes..." aria-label="Search dishes">
+      <button type="button" class="filter-btn active" data-category="all">All</button>
+      <button type="button" class="filter-btn" data-category="Starters">Starters</button>
+      <button type="button" class="filter-btn" data-category="Mains">Mains</button>
+      <button type="button" class="filter-btn" data-category="Desserts">Desserts</button>
     </section>
-    <section class="menu-grid" id="menu-grid">
+
+    <section class="menu-grid" id="menu-grid" aria-live="polite">
       <!-- Dish cards will be injected here -->
     </section>
   </main>
 
   <!-- Cart Modal -->
-  <div id="cart-modal" class="modal">
+  <div id="cart-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
     <div class="modal-content">
       <div class="modal-header">
-        <h3>Cart Summary</h3>
-        <button onclick="closeModal('cart-modal')">&times;</button>
+        <h3 id="cart-modal-title">Cart Summary</h3>
+        <button type="button" onclick="closeModal('cart-modal')" aria-label="Close cart summary">&times;</button>
       </div>
       <div id="cart-items"></div>
       <p><strong>Total: </strong><span id="cart-total">$0.00</span></p>
-      <button onclick="confirmOrder()">Proceed to Checkout</button>
+      <button type="button" onclick="confirmOrder()">Proceed to Checkout</button>
     </div>
   </div>
 
   <!-- Order Confirmation Modal -->
-  <div id="order-modal" class="modal">
+  <div id="order-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
     <div class="modal-content">
       <div class="modal-header">
-        <h3>Order Confirmed</h3>
-        <button onclick="closeModal('order-modal')">&times;</button>
+        <h3 id="order-modal-title">Order Confirmed</h3>
+        <button type="button" onclick="closeModal('order-modal')" aria-label="Close order confirmation">&times;</button>
       </div>
       <p>Thank you! Your order has been placed.</p>
     </div>
@@ -56,6 +70,7 @@
 
   <footer>
     <p>&copy; 2026 DineIn Restaurant. All rights reserved.</p>
+    <p>Group 03 | Section SE-D</p>
   </footer>
 
   <script src="../js/main.js"></script>
