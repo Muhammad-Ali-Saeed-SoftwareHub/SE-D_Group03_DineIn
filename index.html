@@ -1,36 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <base href="./">
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DineIn – Home</title>
-  <link rel="stylesheet" href="css/style_i263166.css" />
-</head>
-<body>
-  <header>
-    <h1>DineIn</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="pages/full-menu.html">Full Menu</a>
-      <a href="pages/dish-details.html?dish=s1">Dish Details</a>
-    </nav>
-  </header>
-
-  <main>
-    <!-- Hero Section -->
-    <section class="hero">
-      <h2>Welcome to DineIn</h2>
-      <p>Experience the finest culinary delights in a warm, inviting atmosphere.</p>
-      <button onclick="location.href='pages/full-menu.html'">Order Now</button>
-    </section>
-
-    <!-- Featured Dishes -->
-    <section class="featured">
-      <h2>Featured Dishes</h2>
-      <div class="featured">
-        <!-- Cards will be rendered by JS -->
+<!-- Name: Muhammad Ali Saeed -->
+<!-- Roll no: i263169 -->
 <!-- Section: SE-D -->
 <!-- Root Project Hub: DineIn (SE-D Group 03) -->
 <!DOCTYPE html>
@@ -161,12 +130,22 @@
       <nav class="navbar-menu" aria-label="Main navigation">
         <ul class="navbar-links">
           <li><a href="index.html" class="nav-link active">Home</a></li>
-          <li><a href="pages/index.html" class="nav-link">DineIn Home</a></li>
-          <li><a href="#repo-pages" class="nav-link">Repo Pages</a></li>
-          <li><a href="#team-modules" class="nav-link">Team Directory</a></li>
+          <li><a href="pages/full-menu.html" class="nav-link">Menu</a></li>
+          <li><a href="pages/deals.html" class="nav-link">Deals</a></li>
+          <li><a href="pages/build-platter.html" class="nav-link">Build Platter</a></li>
           <li><a href="pages/cart.html" class="nav-link">Cart</a></li>
           <li><a href="pages/checkout.html" class="nav-link">Checkout</a></li>
           <li><a href="pages/order-tracking.html" class="nav-link">Track Order</a></li>
+          <li><a href="pages/reservations.html" class="nav-link">Reservations</a></li>
+          <li class="nav-dropdown">
+            <button class="nav-link nav-dropdown-toggle" type="button">More &#9662;</button>
+            <ul class="nav-dropdown-menu">
+              <li><a href="pages/dish-details.html" class="nav-link">Dish Details</a></li>
+              <li><a href="pages/catering.html" class="nav-link">Catering</a></li>
+              <li><a href="pages/branches.html" class="nav-link">Branches</a></li>
+              <li><a href="pages/gift-vouchers.html" class="nav-link">Gift Vouchers</a></li>
+            </ul>
+          </li>
         </ul>
 
         <div class="navbar-actions">
@@ -190,26 +169,27 @@
         <h1>DineIn — Project Hub</h1>
         <p>
           Central landing hub for the <strong>DineIn</strong> multi-page restaurant and online
-          ordering web application. Navigate directly to the pages hosted in this repository or jump
-          to each group member's assigned modules and deployed links.
+          ordering web application. Navigate directly to the pages in <code>pages/</code> or jump
+          to each group member's assigned modules and links.
         </p>
         <div class="hero-actions">
-          <a href="pages/cart.html" class="btn btn-primary btn-lg">Open Shopping Cart</a>
+          <a href="pages/full-menu.html" class="btn btn-primary btn-lg">Explore Full Menu</a>
+          <a href="pages/cart.html" class="btn btn-outline btn-lg">Open Shopping Cart</a>
           <a href="pages/checkout.html" class="btn btn-outline btn-lg">Go to Checkout</a>
-          <a href="pages/order-tracking.html" class="btn btn-outline btn-lg">Track Order</a>
-          <a href="#team-modules" class="btn btn-secondary btn-lg">Team Links</a>
+          <a href="pages/order-tracking.html" class="btn btn-secondary btn-lg">Track Order</a>
         </div>
       </div>
     </section>
 
-    <!-- Quick Links to Pages Already Hosted in This Repository -->
+    <!-- Quick Links to Pages in This Repository -->
     <section id="repo-pages" class="section">
       <div class="container">
         <div class="section-header">
           <h2>Available Pages in This Repository</h2>
           <p>
-            Interactive Ordering &amp; Checkout Flow pages implemented in <code>pages/</code> and
-            powered by the shared <code>css/dinein-26i3169.css</code> design system and <code>js/dinein-cart-26i3169.js</code> cart engine.
+            Interactive ordering, discovery, dining, and deals pages in <code>pages/</code> powered
+            by the shared <code>css/dinein-26i3169.css</code> design system and
+            <code>js/dinein-cart-26i3169.js</code> cart engine.
           </p>
         </div>
 
@@ -225,13 +205,31 @@
           <article class="card">
             <div class="card-body">
               <div class="card-header-row">
-                <h3 class="card-title">Shopping Cart</h3>
-                <span class="badge badge-success">Live in Repo</span>
+                <h3 class="card-title">Full Menu &amp; Dish Details</h3>
+                <span class="badge badge-success">In pages/</span>
               </div>
-              <p class="card-subtitle"><code>pages/cart.html</code> &bull; Owner: 26I-3169</p>
+              <p class="card-subtitle"><code>pages/full-menu.html</code> &amp; <code>dish-details.html</code></p>
               <p class="card-text">
-                Manage selected dishes with live quantity controls, sample item loader, subtotal/tax/delivery
-                breakdown, and promo code calculation (<code>DINE10</code>).
+                Browse starters, mains, and desserts by category or search, inspect ingredients and
+                prep times, and add dishes directly to the cart.
+              </p>
+            </div>
+            <div class="card-footer">
+              <span class="text-muted">Discovery Flow</span>
+              <a href="pages/full-menu.html" class="btn btn-primary btn-sm">Open Menu</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-body">
+              <div class="card-header-row">
+                <h3 class="card-title">Cart, Checkout &amp; Tracking</h3>
+                <span class="badge badge-success">In pages/</span>
+              </div>
+              <p class="card-subtitle"><code>pages/cart.html</code>, <code>checkout.html</code> &amp; <code>order-tracking.html</code></p>
+              <p class="card-text">
+                Adjust item quantities, apply promo codes (<code>DINE10</code>), validate delivery and
+                payment details, and track orders step by step.
               </p>
             </div>
             <div class="card-footer">
@@ -243,50 +241,32 @@
           <article class="card">
             <div class="card-body">
               <div class="card-header-row">
-                <h3 class="card-title">Online Checkout</h3>
-                <span class="badge badge-success">Live in Repo</span>
+                <h3 class="card-title">Deals, Platters &amp; Dining</h3>
+                <span class="badge badge-primary">Group 03</span>
               </div>
-              <p class="card-subtitle"><code>pages/checkout.html</code> &bull; Owner: 26I-3169</p>
+              <p class="card-subtitle"><code>deals.html</code>, <code>build-platter.html</code> &amp; <code>reservations.html</code></p>
               <p class="card-text">
-                Complete delivery address and contact validation, select Cash on Delivery or Card payment
-                details, and submit orders persisted to <code>localStorage</code>.
+                Check combo offers, build custom platters, order gift vouchers, reserve tables, and
+                explore catering and branch locations.
               </p>
             </div>
             <div class="card-footer">
-              <span class="text-muted">Ordering Flow</span>
-              <a href="pages/checkout.html" class="btn btn-primary btn-sm">Open Checkout</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-body">
-              <div class="card-header-row">
-                <h3 class="card-title">Live Order Tracking</h3>
-                <span class="badge badge-success">Live in Repo</span>
-              </div>
-              <p class="card-subtitle"><code>pages/order-tracking.html</code> &bull; Owner: 26I-3169</p>
-              <p class="card-text">
-                Look up orders by Order ID, follow the 4-step preparation-to-delivery status tracker, and
-                inspect recent or demo orders.
-              </p>
-            </div>
-            <div class="card-footer">
-              <span class="text-muted">Ordering Flow</span>
-              <a href="pages/order-tracking.html" class="btn btn-primary btn-sm">Track Order</a>
+              <span class="text-muted">Dining &amp; Offers</span>
+              <a href="pages/deals.html" class="btn btn-primary btn-sm">View Deals</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Group Members' Assigned & Deployed Pages Directory -->
+    <!-- Group Members' Assigned Pages Directory -->
     <section id="team-modules" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <h2>Team Modules &amp; Deployed Page Links</h2>
+          <h2>Team Modules &amp; Page Links</h2>
           <p>
-            All 15 DineIn application modules organized by Group 03 team member. Replace each placeholder
-            URL with the member's live deployed site URL once published.
+            Assigned modules organized by Group 03 team member. Replace placeholder URLs with any
+            additional deployed links before final submission.
           </p>
         </div>
 
@@ -303,25 +283,20 @@
               </div>
               <ul class="module-list">
                 <li>
-                  <span class="module-file">pages/index.html</span>
-                  <strong>Home Page:</strong> Hero section, featured dishes, quick order search.
-                  <a class="placeholder-url" href="pages/index.html">pages/index.html</a>
-                </li>
-                <li>
                   <span class="module-file">pages/full-menu.html</span>
-                  <strong>Full Menu:</strong> Category filter, price sorting, search.
+                  <strong>Full Menu:</strong> Category filter, dish search, add to cart.
                   <a class="placeholder-url" href="pages/full-menu.html">pages/full-menu.html</a>
                 </li>
                 <li>
                   <span class="module-file">pages/dish-details.html</span>
-                  <strong>Dish Details:</strong> Customization options, spice/portion calculator, add to cart.
-                  <a class="placeholder-url" href="pages/dish-details.html?dish=s1">pages/dish-details.html?dish=s1</a>
+                  <strong>Dish Details:</strong> Preparation notes, quantity selector, add to cart.
+                  <a class="placeholder-url" href="pages/dish-details.html">pages/dish-details.html</a>
                 </li>
               </ul>
             </div>
             <div class="card-footer">
-              <span class="text-muted">3 Assigned Pages</span>
-              <a href="pages/index.html" class="btn btn-outline btn-sm">Open Home Page</a>
+              <span class="text-muted">Discovery Pages</span>
+              <a href="pages/full-menu.html" class="btn btn-outline btn-sm">Open Menu</a>
             </div>
           </article>
 
@@ -333,7 +308,7 @@
                   <h3 class="card-title">Muhammad Ali Saeed</h3>
                   <p class="card-subtitle">Roll No: 26I-3169 &bull; Ordering &amp; Checkout Flow</p>
                 </div>
-                <span class="badge badge-success">Hosted Here</span>
+                <span class="badge badge-success">In pages/</span>
               </div>
               <ul class="module-list">
                 <li>
@@ -343,21 +318,19 @@
                 </li>
                 <li>
                   <span class="module-file">pages/checkout.html</span>
-                  <strong>Online Checkout:</strong> Delivery address form validation, payment selection, order confirmation.
+                  <strong>Online Checkout:</strong> Delivery form validation, payment selection, order confirmation.
                   <a class="placeholder-url" href="pages/checkout.html">pages/checkout.html</a>
                 </li>
                 <li>
                   <span class="module-file">pages/order-tracking.html</span>
-                  <strong>Live Order Tracking:</strong> Order ID lookup, step-by-step status tracker, saved recent orders.
+                  <strong>Live Order Tracking:</strong> Order ID lookup, step-by-step status tracker.
                   <a class="placeholder-url" href="pages/order-tracking.html">pages/order-tracking.html</a>
                 </li>
               </ul>
             </div>
             <div class="card-footer">
-              <span class="text-muted">3 Live Pages</span>
-              <a href="https://muhammad-ali-saeed-softwarehub.github.io/SE-D_Group03_DineIn/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                Live GitHub Pages
-              </a>
+              <span class="text-muted">3 Ordering Pages</span>
+              <a href="pages/cart.html" class="btn btn-primary btn-sm">Open Cart</a>
             </div>
           </article>
 
@@ -369,37 +342,29 @@
                   <h3 class="card-title">Badiuzzaman Mian</h3>
                   <p class="card-subtitle">Roll No: 26I-3171 &bull; Deals, Platters &amp; Combos</p>
                 </div>
-                <span class="badge badge-warning">URL Pending</span>
+                <span class="badge badge-success">In pages/</span>
               </div>
               <ul class="module-list">
                 <li>
-                  <span class="module-file">deals.html</span>
-                  <strong>Deals &amp; Combos:</strong> Limited-time offers, countdown timer, bundle modal.
-                  <a class="placeholder-url" href="https://example.com/paste-26i-3171-deals-url" target="_blank" rel="noopener noreferrer">
-                    https://example.com/paste-26i-3171-deals-url
-                  </a>
+                  <span class="module-file">pages/deals.html</span>
+                  <strong>Deals &amp; Combos:</strong> Limited-time offers, countdown timer, promo chips.
+                  <a class="placeholder-url" href="pages/deals.html">pages/deals.html</a>
                 </li>
                 <li>
-                  <span class="module-file">build-platter.html</span>
-                  <strong>Build Your Own Platter:</strong> Interactive item selector, live calorie &amp; price calculator.
-                  <a class="placeholder-url" href="https://example.com/paste-26i-3171-build-platter-url" target="_blank" rel="noopener noreferrer">
-                    https://example.com/paste-26i-3171-build-platter-url
-                  </a>
+                  <span class="module-file">pages/build-platter.html</span>
+                  <strong>Build Your Own Platter:</strong> Interactive platter builder and customization.
+                  <a class="placeholder-url" href="pages/build-platter.html">pages/build-platter.html</a>
                 </li>
                 <li>
-                  <span class="module-file">gift-vouchers.html</span>
-                  <strong>Gift Vouchers:</strong> Custom voucher amount calculator, recipient form validation, saved vouchers.
-                  <a class="placeholder-url" href="https://example.com/paste-26i-3171-gift-vouchers-url" target="_blank" rel="noopener noreferrer">
-                    https://example.com/paste-26i-3171-gift-vouchers-url
-                  </a>
+                  <span class="module-file">pages/gift-vouchers.html</span>
+                  <strong>Gift Vouchers:</strong> Voucher options and recipient details.
+                  <a class="placeholder-url" href="pages/gift-vouchers.html">pages/gift-vouchers.html</a>
                 </li>
               </ul>
             </div>
             <div class="card-footer">
               <span class="text-muted">3 Assigned Pages</span>
-              <a href="https://example.com/paste-26i-3171-live-url" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                Open Deployed Site
-              </a>
+              <a href="pages/deals.html" class="btn btn-outline btn-sm">Open Deals</a>
             </div>
           </article>
 
@@ -411,37 +376,29 @@
                   <h3 class="card-title">Zarnab Mudassar</h3>
                   <p class="card-subtitle">Roll No: 26I-3200 &bull; Dining, Events &amp; Reservations</p>
                 </div>
-                <span class="badge badge-warning">URL Pending</span>
+                <span class="badge badge-success">In pages/</span>
               </div>
               <ul class="module-list">
                 <li>
-                  <span class="module-file">reservations.html</span>
-                  <strong>Table Reservation:</strong> Date/time/guests form validation, table availability check, saved booking.
-                  <a class="placeholder-url" href="https://example.com/paste-26i-3200-reservations-url" target="_blank" rel="noopener noreferrer">
-                    https://example.com/paste-26i-3200-reservations-url
-                  </a>
+                  <span class="module-file">pages/reservations.html</span>
+                  <strong>Table Reservation:</strong> Date, time, guests, seating preference, and confirmation modal.
+                  <a class="placeholder-url" href="pages/reservations.html">pages/reservations.html</a>
                 </li>
                 <li>
-                  <span class="module-file">catering.html</span>
-                  <strong>Catering &amp; Events:</strong> Guest count cost estimator, event inquiry form, package tabs.
-                  <a class="placeholder-url" href="https://example.com/paste-26i-3200-catering-url" target="_blank" rel="noopener noreferrer">
-                    https://example.com/paste-26i-3200-catering-url
-                  </a>
+                  <span class="module-file">pages/catering.html</span>
+                  <strong>Catering &amp; Events:</strong> Event packages and inquiry options.
+                  <a class="placeholder-url" href="pages/catering.html">pages/catering.html</a>
                 </li>
                 <li>
-                  <span class="module-file">branches.html</span>
-                  <strong>Our Branches &amp; Timings:</strong> City/area filter, branch gallery modal, opening status.
-                  <a class="placeholder-url" href="https://example.com/paste-26i-3200-branches-url" target="_blank" rel="noopener noreferrer">
-                    https://example.com/paste-26i-3200-branches-url
-                  </a>
+                  <span class="module-file">pages/branches.html</span>
+                  <strong>Our Branches &amp; Timings:</strong> Branch details and dining timings.
+                  <a class="placeholder-url" href="pages/branches.html">pages/branches.html</a>
                 </li>
               </ul>
             </div>
             <div class="card-footer">
               <span class="text-muted">3 Assigned Pages</span>
-              <a href="https://example.com/paste-26i-3200-live-url" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                Open Deployed Site
-              </a>
+              <a href="pages/reservations.html" class="btn btn-outline btn-sm">Open Reservations</a>
             </div>
           </article>
 
@@ -453,26 +410,26 @@
                   <h3 class="card-title">Aiman Akbar</h3>
                   <p class="card-subtitle">Roll No: 26I-3209 &bull; Trust, Community &amp; Support</p>
                 </div>
-                <span class="badge badge-warning">URL Pending</span>
+                <span class="badge badge-warning">Link Pending</span>
               </div>
               <ul class="module-list">
                 <li>
                   <span class="module-file">reviews.html</span>
-                  <strong>Customer Reviews:</strong> Rating filter, submit review form with validation, average rating calculator.
+                  <strong>Customer Reviews:</strong> Rating filter, review form, average rating display.
                   <a class="placeholder-url" href="https://example.com/paste-26i-3209-reviews-url" target="_blank" rel="noopener noreferrer">
                     https://example.com/paste-26i-3209-reviews-url
                   </a>
                 </li>
                 <li>
                   <span class="module-file">about-chefs.html</span>
-                  <strong>About Us &amp; Chefs:</strong> Chef profiles rendered from JS, interactive timeline/gallery, specialty modal.
+                  <strong>About Us &amp; Chefs:</strong> Chef profiles and restaurant story.
                   <a class="placeholder-url" href="https://example.com/paste-26i-3209-about-chefs-url" target="_blank" rel="noopener noreferrer">
                     https://example.com/paste-26i-3209-about-chefs-url
                   </a>
                 </li>
                 <li>
                   <span class="module-file">contact-faq.html</span>
-                  <strong>Contact Us &amp; FAQs:</strong> Interactive FAQ accordion, support ticket form validation, saved inquiries.
+                  <strong>Contact Us &amp; FAQs:</strong> FAQ items and support inquiry form.
                   <a class="placeholder-url" href="https://example.com/paste-26i-3209-contact-faq-url" target="_blank" rel="noopener noreferrer">
                     https://example.com/paste-26i-3209-contact-faq-url
                   </a>
@@ -482,7 +439,7 @@
             <div class="card-footer">
               <span class="text-muted">3 Assigned Pages</span>
               <a href="https://example.com/paste-26i-3209-live-url" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                Open Deployed Site
+                Open Deployed Link
               </a>
             </div>
           </article>
@@ -531,8 +488,8 @@
         <div class="section-header">
           <h2>Contribution &amp; Module Summary</h2>
           <p>
-            Overview of DineIn's 15 pages across all five Group 03 members (Section SE-D), built with
-            semantic HTML5, shared CSS variables, and vanilla ES6 JavaScript.
+            Overview of DineIn modules across Group 03 (Section SE-D), built with semantic HTML5,
+            shared CSS variables, and vanilla ES6 JavaScript.
           </p>
         </div>
 
@@ -544,7 +501,7 @@
                 <th>Roll No</th>
                 <th>Focus Area</th>
                 <th>Assigned Pages</th>
-                <th>Deployment Status</th>
+                <th>Status</th>
               </tr>
             </thead>
             <tbody>
@@ -553,9 +510,8 @@
                 <td>26I-3166</td>
                 <td>Core Experience &amp; Discovery</td>
                 <td>
-                  <a href="pages/index.html"><code>pages/index.html</code></a>,
                   <a href="pages/full-menu.html"><code>full-menu.html</code></a>,
-                  <a href="pages/dish-details.html?dish=s1"><code>dish-details.html</code></a>
+                  <a href="pages/dish-details.html"><code>dish-details.html</code></a>
                 </td>
                 <td><span class="badge badge-success">In pages/</span></td>
               </tr>
@@ -568,21 +524,29 @@
                   <a href="pages/checkout.html"><code>checkout.html</code></a>,
                   <a href="pages/order-tracking.html"><code>order-tracking.html</code></a>
                 </td>
-                <td><span class="badge badge-success">Live in Repo</span></td>
+                <td><span class="badge badge-success">In pages/</span></td>
               </tr>
               <tr>
                 <td><strong>Badiuzzaman Mian</strong></td>
                 <td>26I-3171</td>
                 <td>Deals, Platters &amp; Combos</td>
-                <td><code>deals.html</code>, <code>build-platter.html</code>, <code>gift-vouchers.html</code></td>
-                <td><span class="badge badge-warning">Link Pending</span></td>
+                <td>
+                  <a href="pages/deals.html"><code>deals.html</code></a>,
+                  <a href="pages/build-platter.html"><code>build-platter.html</code></a>,
+                  <a href="pages/gift-vouchers.html"><code>gift-vouchers.html</code></a>
+                </td>
+                <td><span class="badge badge-success">In pages/</span></td>
               </tr>
               <tr>
                 <td><strong>Zarnab Mudassar</strong></td>
                 <td>26I-3200</td>
                 <td>Dining, Events &amp; Reservations</td>
-                <td><code>reservations.html</code>, <code>catering.html</code>, <code>branches.html</code></td>
-                <td><span class="badge badge-warning">Link Pending</span></td>
+                <td>
+                  <a href="pages/reservations.html"><code>reservations.html</code></a>,
+                  <a href="pages/catering.html"><code>catering.html</code></a>,
+                  <a href="pages/branches.html"><code>branches.html</code></a>
+                </td>
+                <td><span class="badge badge-success">In pages/</span></td>
               </tr>
               <tr>
                 <td><strong>Aiman Akbar</strong></td>
@@ -598,36 +562,6 @@
     </section>
   </main>
 
-i263166
-  <!-- Cart Modal -->
-  <div id="cart-modal" class="modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3>Cart Summary</h3>
-        <button onclick="closeModal('cart-modal')">&times;</button>
-      </div>
-      <div id="cart-items"></div>
-      <p><strong>Total: </strong><span id="cart-total">$0.00</span></p>
-      <button onclick="confirmOrder()">Proceed to Checkout</button>
-    </div>
-  </div>
-
-  <!-- Order Confirmation Modal -->
-  <div id="order-modal" class="modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3>Order Confirmed</h3>
-        <button onclick="closeModal('order-modal')">&times;</button>
-      </div>
-      <p>Thank you! Your order has been placed.</p>
-    </div>
-  </div>
-
-  <footer>
-    <p>&copy; 2026 DineIn Restaurant. All rights reserved.</p>
-  </footer>
-
-  <script src="js/main.js"></script>
   <!-- Shared Footer -->
   <footer class="footer">
     <div class="container">
@@ -641,27 +575,27 @@ i263166
         </div>
 
         <div>
-          <h4 class="footer-title">Repo Quick Links</h4>
+          <h4 class="footer-title">Ordering &amp; Deals</h4>
           <ul class="footer-links">
-            <li><a href="index.html">Project Hub (Home)</a></li>
-            <li><a href="pages/index.html">DineIn Home</a></li>
+            <li><a href="index.html">Project Hub</a></li>
+            <li><a href="pages/full-menu.html">Full Menu</a></li>
+            <li><a href="pages/dish-details.html">Dish Details</a></li>
+            <li><a href="pages/deals.html">Deals &amp; Combos</a></li>
+            <li><a href="pages/build-platter.html">Build a Platter</a></li>
             <li><a href="pages/cart.html">Shopping Cart</a></li>
-            <li><a href="pages/checkout.html">Online Checkout</a></li>
-            <li><a href="pages/order-tracking.html">Live Order Tracking</a></li>
+            <li><a href="pages/checkout.html">Checkout</a></li>
+            <li><a href="pages/order-tracking.html">Order Tracking</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="footer-title">Project Resources</h4>
+          <h4 class="footer-title">Dining &amp; Resources</h4>
           <ul class="footer-links">
-            <li><a href="#team-modules">Team Directory</a></li>
-            <li><a href="#project-overview">Contribution Summary</a></li>
+            <li><a href="pages/gift-vouchers.html">Gift Vouchers</a></li>
+            <li><a href="pages/reservations.html">Table Reservations</a></li>
+            <li><a href="pages/catering.html">Catering &amp; Events</a></li>
+            <li><a href="pages/branches.html">Our Branches</a></li>
             <li><a href="README.md">Project README</a></li>
-            <li>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSe24w8w8YXxBack52xmOUAOzrTbk5FKXKqHJ6JFFHZ66pQhYA/viewform?usp=sharing&ouid=117568575186808131902" target="_blank" rel="noopener noreferrer">
-                Usability Feedback Form
-              </a>
-            </li>
           </ul>
         </div>
 
