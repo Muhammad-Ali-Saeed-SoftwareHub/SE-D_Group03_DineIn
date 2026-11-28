@@ -1,8 +1,9 @@
-/**
+/*
  * DineIn — Shared Application Helpers
  * Exposes window.DineInCart with localStorage cart/promo persistence,
  * PKR formatting, shared toast notifications, navbar toggle, and cart drawer.
  */
+
 (function (window, document) {
   'use strict';
 
@@ -54,7 +55,7 @@
   }
 
   function escapeHTML(str) {
-    return String(str)
+    return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
@@ -87,22 +88,21 @@
     var toast = document.createElement('div');
     toast.className = 'toast toast-' + toastType;
     toast.setAttribute('role', 'status');
-    toast.innerHTML =
-      '<div>' +
-      '<span class="toast-title">' +
-      escapeHTML(title || defaultTitle) +
-      '</span>' +
-      '<span class="toast-message">' +
-      escapeHTML(message) +
-      '</span>' +
-      '</div>' +
-      '<button type="button" class="toast-close" aria-label="Dismiss notification">&times;</button>';
+    toast.innerHTML = [
+      '<div>',
+      '  <span class="toast-title">' + escapeHTML(title || defaultTitle) + '</span>',
+      '  <span class="toast-message">' + escapeHTML(message) + '</span>',
+      '</div>',
+      '<button type="button" class="toast-close" aria-label="Dismiss notification">&times;</button>'
+    ].join('');
 
     var dismiss = function () {
       if (toast.classList.contains('is-leaving')) return;
       toast.classList.add('is-leaving');
       window.setTimeout(function () {
-        if (toast.parentNode) toast.parentNode.removeChild(toast);
+        if (toast.parentNode) {
+          toast.parentNode.removeChild(toast);
+        }
       }, 220);
     };
 
@@ -273,15 +273,16 @@
     backdrop.id = 'dinein-cart-drawer';
     backdrop.className = 'cart-drawer-backdrop';
     backdrop.setAttribute('aria-hidden', 'true');
-    backdrop.innerHTML =
-      '<aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">' +
-      '  <div class="cart-drawer-header">' +
-      '    <h2 id="cart-drawer-title">Your DineIn Order</h2>' +
-      '    <button type="button" class="cart-drawer-close" aria-label="Close cart">&times;</button>' +
-      '  </div>' +
-      '  <div class="cart-drawer-body" id="cart-drawer-items"></div>' +
-      '  <div class="cart-drawer-footer" id="cart-drawer-footer"></div>' +
-      '</aside>';
+    backdrop.innerHTML = [
+      '<aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">',
+      '  <div class="cart-drawer-header">',
+      '    <h2 id="cart-drawer-title">Your DineIn Order</h2>',
+      '    <button type="button" class="cart-drawer-close" aria-label="Close cart">&times;</button>',
+      '  </div>',
+      '  <div class="cart-drawer-body" id="cart-drawer-items"></div>',
+      '  <div class="cart-drawer-footer" id="cart-drawer-footer"></div>',
+      '</aside>'
+    ].join('');
 
     document.body.appendChild(backdrop);
 
@@ -345,13 +346,14 @@
     var total = Math.max(0, subtotal - discount);
 
     if (cart.length === 0) {
-      itemsEl.innerHTML =
-        '<div class="alert alert-info">' +
-        '  <div>' +
-        '    <strong>Your table tray is empty.</strong>' +
-        '    <p style="margin:0.35rem 0 0;">Add a seasonal deal, build a custom BBQ platter, or send a DineIn gift voucher.</p>' +
-        '  </div>' +
-        '</div>';
+      itemsEl.innerHTML = [
+        '<div class="alert alert-info">',
+        '  <div>',
+        '    <strong>Your table tray is empty.</strong>',
+        '    <p style="margin:0.35rem 0 0;">Add a seasonal deal, build a custom BBQ platter, or send a DineIn gift voucher.</p>',
+        '  </div>',
+        '</div>'
+      ].join('');
       footerEl.innerHTML =
         '<div class="cart-summary-total"><span>Total</span><span>' +
         formatPKR(0) +
@@ -365,81 +367,66 @@
           typeof item.meta === 'string' && item.meta
             ? item.meta
             : item.category || '';
-        return (
-          '<div class="cart-item-card">' +
-          '  <div class="cart-item-top">' +
-          '    <div>' +
-          '      <div class="cart-item-title">' +
-          escapeHTML(item.name) +
-          '</div>' +
-          (metaText
-            ? '<div class="cart-item-meta">' + escapeHTML(metaText) + '</div>'
-            : '') +
-          '    </div>' +
+        return [
+          '<div class="cart-item-card">',
+          '  <div class="cart-item-top">',
+          '    <div>',
+          '      <div class="cart-item-title">' + escapeHTML(item.name) + '</div>',
+          metaText
+            ? '      <div class="cart-item-meta">' + escapeHTML(metaText) + '</div>'
+            : '',
+          '    </div>',
           '    <button type="button" class="btn-outline btn-sm" data-cart-action="remove" data-cart-key="' +
-          escapeHTML(item.cartKey) +
-          '" aria-label="Remove ' +
-          escapeHTML(item.name) +
-          '">Remove</button>' +
-          '  </div>' +
-          '  <div class="cart-item-bottom">' +
-          '    <div class="qty-stepper">' +
+            escapeHTML(item.cartKey) +
+            '" aria-label="Remove ' +
+            escapeHTML(item.name) +
+            '">Remove</button>',
+          '  </div>',
+          '  <div class="cart-item-bottom">',
+          '    <div class="qty-stepper">',
           '      <button type="button" data-cart-action="dec" data-cart-key="' +
-          escapeHTML(item.cartKey) +
-          '" aria-label="Decrease quantity">-</button>' +
-          '      <span>' +
-          item.quantity +
-          '</span>' +
+            escapeHTML(item.cartKey) +
+            '" aria-label="Decrease quantity">-</button>',
+          '      <span>' + item.quantity + '</span>',
           '      <button type="button" data-cart-action="inc" data-cart-key="' +
-          escapeHTML(item.cartKey) +
-          '" aria-label="Increase quantity">+</button>' +
-          '    </div>' +
-          '    <strong>' +
-          formatPKR(item.price * item.quantity) +
-          '</strong>' +
-          '  </div>' +
+            escapeHTML(item.cartKey) +
+            '" aria-label="Increase quantity">+</button>',
+          '    </div>',
+          '    <strong>' + formatPKR(item.price * item.quantity) + '</strong>',
+          '  </div>',
           '</div>'
-        );
+        ].join('');
       })
       .join('');
 
     var promoLine = '';
     if (promo) {
       if (discount > 0) {
-        promoLine =
-          '<div class="cart-summary-line" style="color:var(--color-success);">' +
-          '  <span>Promo (' +
-          escapeHTML(promo.code) +
-          ')</span>' +
-          '  <span>-' +
-          formatPKR(discount) +
-          '</span>' +
-          '</div>';
+        promoLine = [
+          '<div class="cart-summary-line" style="color:var(--color-success);">',
+          '  <span>Promo (' + escapeHTML(promo.code) + ')</span>',
+          '  <span>-' + formatPKR(discount) + '</span>',
+          '</div>'
+        ].join('');
       } else {
-        promoLine =
-          '<div class="cart-summary-line" style="color:var(--color-warning);font-size:0.82rem;">' +
-          '  <span>Promo ' +
-          escapeHTML(promo.code) +
-          ' requires ' +
-          formatPKR(promo.minSubtotal) +
-          '</span>' +
-          '  <span>Not met</span>' +
-          '</div>';
+        promoLine = [
+          '<div class="cart-summary-line" style="color:var(--color-warning);font-size:0.82rem;">',
+          '  <span>Promo ' + escapeHTML(promo.code) + ' requires ' + formatPKR(promo.minSubtotal) + '</span>',
+          '  <span>Not met</span>',
+          '</div>'
+        ].join('');
       }
     }
 
-    footerEl.innerHTML =
-      '<div class="cart-summary-line"><span>Subtotal</span><span>' +
-      formatPKR(subtotal) +
-      '</span></div>' +
-      promoLine +
-      '<div class="cart-summary-total"><span>Total Payable</span><span>' +
-      formatPKR(total) +
-      '</span></div>' +
-      '<div style="display:flex;gap:0.6rem;margin-top:0.35rem;">' +
-      '  <button type="button" class="btn-outline btn-sm" data-cart-action="clear">Clear</button>' +
-      '  <button type="button" class="btn-primary btn-block" data-cart-action="checkout">Proceed to Checkout</button>' +
-      '</div>';
+    footerEl.innerHTML = [
+      '<div class="cart-summary-line"><span>Subtotal</span><span>' + formatPKR(subtotal) + '</span></div>',
+      promoLine,
+      '<div class="cart-summary-total"><span>Total Payable</span><span>' + formatPKR(total) + '</span></div>',
+      '<div style="display:flex;gap:0.6rem;margin-top:0.35rem;">',
+      '  <button type="button" class="btn-outline btn-sm" data-cart-action="clear">Clear</button>',
+      '  <button type="button" class="btn-primary btn-block" data-cart-action="checkout">Proceed to Checkout</button>',
+      '</div>'
+    ].join('');
   }
 
   function updateCartUI() {
