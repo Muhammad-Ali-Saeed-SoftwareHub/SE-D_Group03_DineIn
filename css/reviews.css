@@ -1,0 +1,252 @@
+/* ==========================================================================
+   DineIn - Reviews Page Stylesheet
+   Uses only shared design tokens from css/style.css
+   ========================================================================== */
+
+.page-section {
+  padding-top: 2.25rem;
+}
+
+.reviews-summary-box,
+.reviews-form-card {
+  height: 100%;
+}
+
+.summary-highlight {
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.average-score {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-terracotta);
+  margin-bottom: 0.35rem;
+}
+
+.star-display {
+  color: var(--color-gold);
+  font-size: 1.45rem;
+  letter-spacing: 2px;
+  margin-bottom: 0.35rem;
+}
+
+.total-reviews-label {
+  color: var(--color-text-muted);
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 0;
+}
+
+.breakdown-heading {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.85rem;
+}
+
+.breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.breakdown-row {
+  display: grid;
+  grid-template-columns: 52px 1fr 34px;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.breakdown-label {
+  font-weight: 600;
+  color: var(--color-charcoal);
+}
+
+.breakdown-count {
+  text-align: right;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.breakdown-bar-track {
+  height: 10px;
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.breakdown-bar-fill {
+  height: 100%;
+  background-color: var(--color-terracotta);
+  border-radius: var(--radius-pill);
+  transition: width var(--transition);
+}
+
+/* Form Elements */
+.review-alert {
+  margin-bottom: 1rem;
+}
+
+.review-field-gap {
+  margin-bottom: 1rem;
+}
+
+.required-mark {
+  color: var(--color-error);
+}
+
+.star-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.star-fieldset legend {
+  margin-bottom: 0.4rem;
+}
+
+.star-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.star-option {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+
+.star-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.star-option span {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface-alt);
+  color: var(--color-charcoal);
+  font-weight: 600;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.star-option input[type="radio"]:checked + span {
+  background-color: var(--color-terracotta);
+  border-color: var(--color-terracotta);
+  color: var(--color-surface);
+}
+
+.star-option input[type="radio"]:focus-visible + span {
+  outline: 3px solid var(--color-terracotta);
+  outline-offset: 2px;
+}
+
+/* Filter Bar & Review Cards */
+.reviews-filter-bar {
+  margin-bottom: 1.5rem;
+}
+
+.reviews-list-title {
+  margin-bottom: 0.2rem;
+}
+
+.visible-reviews-label {
+  margin-bottom: 0;
+}
+
+.review-card {
+  height: 100%;
+  padding: 1.35rem;
+}
+
+.review-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.review-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-terracotta);
+  color: var(--color-surface);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.review-author-name {
+  font-size: 1rem;
+  margin-bottom: 0.1rem;
+}
+
+.review-date {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.review-rating-col {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.review-stars {
+  color: var(--color-gold);
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+}
+
+.review-comment {
+  margin-bottom: 0;
+  color: var(--color-text);
+}
+
+/* Empty State */
+.empty-state {
+  background-color: var(--color-surface);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 2.75rem 1.5rem;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.empty-state[hidden] {
+  display: none;
+}
+
+.empty-state p {
+  color: var(--color-text-muted);
+  margin-bottom: 1.25rem;
+}
