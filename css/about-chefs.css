@@ -1,9 +1,6 @@
-/* ==========================================================================
-   DineIn - About Chefs Page Stylesheet
-   Uses only shared design tokens from css/style.css
-   ========================================================================== */
+/* DineIn - About Chefs Page Styles */
 
-/* Prevent Bootstrap .navbar flex/padding rules from altering shared navbar layout */
+/* Shared Navbar Compatibility with Bootstrap */
 .navbar {
   display: block;
   padding: 0;
@@ -45,14 +42,13 @@
   font-weight: 600;
 }
 
-/* Chef Card Layout */
+/* Chef Card Layout & States */
 .chef-card {
   height: 100%;
   display: flex;
   flex-direction: column;
   cursor: pointer;
 }
-
 
 .chef-card:hover,
 .chef-card:focus-visible {
@@ -63,6 +59,7 @@
   outline: 3px solid var(--color-terracotta);
   outline-offset: 3px;
 }
+
 .chef-card-img {
   width: 100%;
   height: 210px;
@@ -139,7 +136,7 @@
   margin-bottom: 1.25rem;
 }
 
-/* Bootstrap Modal Restyling with Shared Tokens */
+/* Chef Details Modal */
 .chef-modal-content {
   background-color: var(--color-surface);
   color: var(--color-text);
