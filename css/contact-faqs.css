@@ -3,6 +3,20 @@
    Uses only shared design tokens from css/style.css
    ========================================================================== */
 
+/* Prevent Bootstrap .navbar flex/padding rules from altering shared navbar layout */
+.navbar {
+  display: block;
+  padding: 0;
+}
+
+.navbar > .container {
+  display: block;
+}
+
+.navbar-inner {
+  width: 100%;
+}
+
 .page-section {
   padding-top: 2.25rem;
 }
@@ -119,6 +133,10 @@
   background-color: var(--color-terracotta);
   color: var(--color-surface);
   box-shadow: none;
+}
+
+.accordion-button:not(.collapsed)::after {
+  filter: brightness(0) invert(1);
 }
 
 .accordion-button:focus {

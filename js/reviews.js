@@ -4,6 +4,9 @@
 // to localStorage, and handles shared mobile navbar toggle + toasts.
 // ==========================================================================
 
+(() => {
+  "use strict";
+
 const REVIEWS_STORAGE_KEY = "dineInCustomerReviews";
 
 // Initial customer reviews array
@@ -128,14 +131,16 @@ function showToast(title, message, type = "info") {
  * Initializes the shared vanilla JS mobile menu toggle and cart button notice.
  */
 function initSharedNavbar() {
-  if (navbarToggleBtn && primaryNav) {
+  if (navbarToggleBtn && primaryNav && !navbarToggleBtn.dataset.bound) {
+    navbarToggleBtn.dataset.bound = "true";
     navbarToggleBtn.addEventListener("click", () => {
       const isOpen = primaryNav.classList.toggle("is-open");
       navbarToggleBtn.setAttribute("aria-expanded", String(isOpen));
     });
   }
 
-  if (cartTriggerBtn) {
+  if (cartTriggerBtn && !cartTriggerBtn.dataset.bound) {
+    cartTriggerBtn.dataset.bound = "true";
     cartTriggerBtn.addEventListener("click", () => {
       showToast("Your Cart", "Browse dishes on the Home page to add items to your order.");
     });
@@ -434,3 +439,4 @@ document.addEventListener("DOMContentLoaded", () => {
   renderRatingSummary();
   renderReviewsList();
 });
+})();
