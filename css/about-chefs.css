@@ -53,11 +53,16 @@
   cursor: pointer;
 }
 
+
 .chef-card:hover,
 .chef-card:focus-visible {
   border-color: var(--color-terracotta);
 }
 
+.chef-card:focus-visible {
+  outline: 3px solid var(--color-terracotta);
+  outline-offset: 3px;
+}
 .chef-card-img {
   width: 100%;
   height: 210px;

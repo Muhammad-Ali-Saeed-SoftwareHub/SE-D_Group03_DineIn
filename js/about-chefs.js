@@ -139,7 +139,7 @@ function escapeHTML(text) {
  */
 function showToast(title, message, type = "info") {
   const toast = document.createElement("div");
-  toast.className = `toast ${type === "success" ? "toast-success" : ""}`.trim();
+  toast.className = `toast show ${type === "success" ? "toast-success" : ""}`.trim();
   toast.setAttribute("role", "status");
 
   toast.innerHTML = `
