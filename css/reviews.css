@@ -1,9 +1,6 @@
-/* ==========================================================================
-   DineIn - Reviews Page Stylesheet
-   Uses only shared design tokens from css/style.css
-   ========================================================================== */
+/* DineIn - Reviews Page Styles */
 
-/* Prevent Bootstrap .navbar flex/padding rules from altering shared navbar layout */
+/* Shared Navbar Compatibility with Bootstrap */
 .navbar {
   display: block;
   padding: 0;
@@ -21,6 +18,7 @@
   padding-top: 2.25rem;
 }
 
+/* Rating Summary & Breakdown */
 .reviews-summary-box,
 .reviews-form-card {
   height: 100%;
@@ -45,7 +43,7 @@
 }
 
 .star-display {
-  color: var(--color-gold, #D4A017);
+  color: var(--color-gold, #d4a017);
   font-size: 1.45rem;
   letter-spacing: 2px;
   margin-bottom: 0.35rem;
@@ -108,11 +106,8 @@
   transition: width var(--transition);
 }
 
-/* Form Elements */
-.review-alert {
-  margin-bottom: 1rem;
-}
-
+/* Review Form & Star Picker */
+.review-alert,
 .review-field-gap {
   margin-bottom: 1rem;
 }
@@ -138,10 +133,10 @@
 }
 
 .star-option {
-  cursor: pointer;
+  position: relative;
   display: inline-flex;
   align-items: center;
-  position: relative;
+  cursor: pointer;
 }
 
 .star-option input[type="radio"] {
@@ -236,7 +231,7 @@
 }
 
 .review-stars {
-  color: var(--color-gold, #C6943A);
+  color: var(--color-gold, #c6943a);
   font-size: 1.05rem;
   letter-spacing: 1px;
 }
