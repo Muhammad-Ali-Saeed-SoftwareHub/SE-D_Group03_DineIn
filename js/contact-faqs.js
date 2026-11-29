@@ -98,7 +98,7 @@ function showToast(title, message, type = "info") {
   const toast = document.createElement("div");
   const variantClass =
     type === "success" ? "toast-success" : type === "error" ? "toast-error" : "";
-  toast.className = `toast ${variantClass}`.trim();
+  toast.className = `toast show ${variantClass}`.trim();
   toast.setAttribute("role", "status");
 
   toast.innerHTML = `
@@ -238,9 +238,8 @@ function loadFormDraft() {
 
     Object.keys(fields).forEach((key) => {
       if (typeof draft[key] === "string" && draft[key] !== "") {
-        fields[key].value = draft[key];
-        validateSingleField(key);
-        restoredAny = true;
+      fields[key].value = draft[key];
+      restoredAny = true;
       }
     });
 
