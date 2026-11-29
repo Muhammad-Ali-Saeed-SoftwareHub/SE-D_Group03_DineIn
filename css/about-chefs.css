@@ -1,0 +1,215 @@
+/* DineIn - About Chefs Page Styles */
+
+/* Shared Navbar Compatibility with Bootstrap */
+.navbar {
+  display: block;
+  padding: 0;
+}
+
+.navbar > .container {
+  display: block;
+}
+
+.navbar-inner {
+  width: 100%;
+}
+
+.page-section {
+  padding-top: 2.25rem;
+}
+
+.chefs-filter-card {
+  margin-bottom: 0.25rem;
+}
+
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-header-row h2 {
+  margin-bottom: 0;
+}
+
+.chef-count-label {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+/* Chef Card Layout & States */
+.chef-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.chef-card:hover,
+.chef-card:focus-visible {
+  border-color: var(--color-terracotta);
+}
+
+.chef-card:focus-visible {
+  outline: 3px solid var(--color-terracotta);
+  outline-offset: 3px;
+}
+
+.chef-card-img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  background-color: var(--color-surface-alt);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.chef-card-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.chef-card-title {
+  font-size: 1.15rem;
+  margin: 0.65rem 0 0.25rem;
+}
+
+.chef-experience {
+  color: var(--color-terracotta-dark);
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 0.65rem;
+}
+
+.chef-bio-snippet {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.9rem;
+  flex: 1;
+}
+
+.chef-signature-preview {
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+  font-size: 0.86rem;
+  margin-bottom: 0.75rem;
+}
+
+.chef-signature-preview strong {
+  display: block;
+  color: var(--color-charcoal);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.chef-card-cta {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--color-terracotta-dark);
+}
+
+/* Empty State */
+.empty-state {
+  background-color: var(--color-surface);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 2.75rem 1.5rem;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.empty-state[hidden] {
+  display: none;
+}
+
+.empty-state p {
+  color: var(--color-text-muted);
+  margin-bottom: 1.25rem;
+}
+
+/* Chef Details Modal */
+.chef-modal-content {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-terracotta);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.chef-modal-header {
+  background-color: var(--color-cream);
+  border-bottom: 1px solid var(--color-border);
+  padding: 1.15rem 1.5rem;
+}
+
+.chef-modal-header .modal-title {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.chef-modal-body {
+  padding: 1.5rem;
+}
+
+.chef-modal-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 1rem 1.5rem;
+}
+
+.modal-chef-img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.modal-chef-name {
+  margin-top: 0.65rem;
+  margin-bottom: 0.25rem;
+  font-size: 1.5rem;
+}
+
+.modal-chef-experience {
+  color: var(--color-terracotta-dark);
+  font-weight: 600;
+  margin-bottom: 0.9rem;
+}
+
+.modal-chef-bio {
+  color: var(--color-text);
+  margin-bottom: 1rem;
+}
+
+.signature-box {
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-terracotta);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+}
+
+.signature-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.signature-value {
+  font-weight: 700;
+  color: var(--color-charcoal);
+}
