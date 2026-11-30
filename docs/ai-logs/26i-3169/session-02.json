@@ -1,0 +1,21 @@
+{
+  "sessionId": "session-02",
+  "tool": "antigravity",
+  "student": {
+    "name": "Muhammad Ali Saeed",
+    "rollNumber": "26I-3169",
+    "section": "SE-D"
+  },
+  "project": "Dine in (Group 03, Section SE-D)",
+  "logFile": "docs/ai-logs/26i-3169/session-02.md",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Using the existing css/style.css and js/app.js, create my 3 assigned pages inside the pages/ folder for the \"Dine in\" restaurant online ordering website (Group 03, Section SE-D). Keep the HTML, CSS, and JavaScript clean, straightforward, and human-readable:\n1. pages/cart.html: Shopping cart page that displays items from localStorage (plus a \"Load Sample Items\" button if the cart is empty so it can be easily tested), lets users increase/decrease quantities, remove items, apply a sample promo code (e.g., DINE10), shows subtotal, tax, delivery fee, total, and has a \"Proceed to Checkout\" button linking to checkout.html.\n2. pages/checkout.html: Checkout page showing the order summary from the cart, customer delivery details form (full name, phone, delivery address, delivery instructions) with simple validation, payment method selection (Cash on Delivery / Card), and a \"Place Order\" button that saves a generated order ID and order details to localStorage and redirects to order-tracking.html.\n3. pages/order-tracking.html: Order tracking page that reads the placed order from localStorage (with a default demo order fallback), displays the order ID, estimated delivery time, ordered items summary, and a clear 4-step visual status tracker (Order Confirmed -> Preparing Food -> Out for Delivery -> Delivered) with a button to simulate advancing the order status.\nEnsure all 3 pages use relative paths (../css/style.css and ../js/app.js) and include the consistent header navbar and footer. Also log this prompt and your summary response into docs/ai-logs/26i-3169/session-02.md."
+    },
+    {
+      "role": "assistant",
+      "content": "Created your 3 assigned pages inside pages/ using ../css/style.css and ../js/app.js, with a consistent shared navbar and footer, and saved the session log:\n1. pages/cart.html:\n- Reads and displays cart items from localStorage via window.DineInCart (getCart, updateQuantity, removeFromCart, calculateTotals).\n- Includes a Load Sample Items button when empty (and Clear Cart when populated), +/- quantity controls, item removal, and promo code support (DINE10 for 10% off subtotal, persisted in dinein_promo_v1).\n- Displays subtotal, discount, 8% tax, delivery fee, total, and a Proceed to Checkout button linking to checkout.html.\n2. pages/checkout.html:\n- Renders the live cart order summary (including any applied DINE10 discount) and alerts if the cart is empty.\n- Provides a validated delivery details form (full name, phone, delivery address, optional delivery instructions) and payment method selection (Cash on Delivery or Card with conditional card fields).\n- On Place Order, generates an order ID (DI-XXXXX), saves the order details (dinein_active_order_v1) to localStorage, clears the cart and promo code, and redirects to order-tracking.html.\n3. pages/order-tracking.html:\n- Reads dinein_active_order_v1 from localStorage, falling back to a default demo order (DI-73920) when no placed order is present.\n- Displays the order ID, estimated delivery time, ordered items and totals summary, delivery/payment details, and a 4-step visual status tracker (Order Confirmed -> Preparing Food -> Out for Delivery -> Delivered).\n- Includes Advance Order Status and Reset Status buttons to simulate order progression (persisting updates to localStorage for placed orders).\n4. docs/ai-logs/26i-3169/session-02.md:\n- Logged your prompt and summary response.\nVerified via git status -s that pages/cart.html, pages/checkout.html, pages/order-tracking.html, and docs/ai-logs/26i-3169/session-02.md were created without modifying css/style.css, js/app.js, or index.html."
+    }
+  ]
+}
